@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💘 Pregunta Importante 💘</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow:hidden;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.92);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align:center;
+      width: min(420px, 90vw);
+      position: relative;
+    }
+
+    h1{
+      margin:0 0 10px 0;
+      font-size: 28px;
+      color:#d81b60;
+    }
+
+    p{
+      margin:0 0 25px 0;
+      font-size: 16px;
+      color:#444;
+    }
+
+    .btns{
+      display:flex;
+      gap:15px;
+      justify-content:center;
+      align-items:center;
+      position: relative;
+      height: 120px;
+      width: 100%;
+    }
+
+    button{
+      border:none;
+      padding: 14px 22px;
+      font-size: 16px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: 0.15s ease;
+      font-weight: bold;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    #yes{
+      background:#ff2d55;
+      color:white;
+      box-shadow: 0 8px 18px rgba(255,45,85,0.35);
+      z-index: 2;
+    }
+    #yes:hover{
+      transform: scale(1.05);
+    }
+
+    #no{
+      background:#f1f1f1;
+      color:#444;
+      position:absolute;
+      right: 0;
+      z-index: 3;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+
+      /* Tamaño fijo */
+      width: 140px;
+      text-align: center;
+
+      /* Si el texto es largo, no se sale */
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tooltip */
+    .tooltip{
+      position:absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.78);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      max-width: 90%;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tooltip.show{
+      opacity: 1;
+      top: -18px;
+    }
+
+    .hearts{
+      font-size: 30px;
+      margin-top: 10px;
+    }
+
+    .success{
+      display:none;
+      animation: pop 0.35s ease;
+      margin-top: 15px;
+    }
+
+    @keyframes pop{
+      from{ transform: scale(0.95); opacity: 0;}
+      to{ transform: scale(1); opacity: 1;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>💘 Oye mi amor 💘</h1>
+    <p>¿Quieres ser mi San Valentín? 🥺</p>
+
+    <div class="btns" id="btnArea">
+      <div class="tooltip" id="tooltip"></div>
+
+      <button id="yes">Sí 💖</button>
+      <button id="no">No 😅</button>
+    </div>
+
+    <div class="hearts">💞🌹💞</div>
+
+    <div class="success" id="successMsg">
+      <h1>AAAAAA TE AMO 😭💘</h1>
+      <p>Ya bueno entonces tenemos una cita este 14, Mi amorcito linda bella preciosa amor de mi vida, TE BAÑASSSSSSSSS 💘</p>
+      <div class="hearts">💖💖💖💖💖</div>
+    </div>
+  </div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const btnArea = document.getElementById("btnArea");
+  const successMsg = document.getElementById("successMsg");
+  const tooltip = document.getElementById("tooltip");
+
+  // 🔥 Lista grande de mensajes random (puedes meter 200 si quieres)
+  const mensajesRandom = [
+    "¿Segura? 🥺",
+    "YAA LISTOOOO 😭",
+    "Mira lo que estas haciendo 😭",
+    "Ya pues... di que sí 😡❤️",
+    "Ahí se ve el cariño que me tienes 😔",
+    "¿Y si te compro una torta de chocolate? 🍰",
+    "Segurito al otro le dices que sí 😭",
+    "No acepto ese 'no' 😡",
+    "Cinthya dijo que sí 😌",
+    "¿Qué hice mal? 🥲",
+    "El botón NO está en huelga 😤",
+    "Error 404: NO encontrado",
+    "No funciona esa opción 😈",
+    "El NO está bloqueado por amor 🔒❤️",
+    "Por favorcito 🥺",
+    "Ya sé que quieres 😏",
+    "No te hagas 😌",
+    "Te invito pollito con sus cremitass 🍗",
+    "El NO se fue de vacaciones 🏖️",
+    "Te amo demasiado para aceptar un NO 😭",
+    "SÍ o SÍ 😤",
+    "Ese NO es sospechosoooo",
+    "Te estás haciendo la difícil 😌",
+    "Te dejo elegir... pero solo Sí 😈",
+    "Ya pues mi amorcitooo 😭❤️",
+  ];
+
+  function mensajeAleatorio() {
+    const i = Math.floor(Math.random() * mensajesRandom.length);
+    return mensajesRandom[i];
+  }
+
+  function mostrarTooltip(texto){
+    tooltip.textContent = texto;
+    tooltip.classList.add("show");
+
+    clearTimeout(window._t);
+    window._t = setTimeout(() => {
+      tooltip.classList.remove("show");
+    }, 1200);
+  }
+
+  function moverNo() {
+    const area = btnArea.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+
+    const maxX = area.width - btn.width;
+    const maxY = area.height - btn.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    const msg = mensajeAleatorio();
+
+    // En el botón puede salir cortado, pero en el tooltip sale completo
+    noBtn.textContent = msg;
+    mostrarTooltip(msg);
+  }
+
+  // Se escapa cuando te acercas
+  noBtn.addEventListener("mouseenter", moverNo);
+
+  // En celular
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moverNo();
+  });
+
+  // Resetea el texto cuando sales del área
+  btnArea.addEventListener("mouseleave", () => {
+    noBtn.textContent = "No 😅";
+    tooltip.classList.remove("show");
+  });
+
+  // Click en Sí
+  yesBtn.addEventListener("click", () => {
+    btnArea.style.display = "none";
+    successMsg.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
